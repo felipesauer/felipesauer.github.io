@@ -15,3 +15,4 @@ Each project publishes its own site from its own repository. All repositories: h
 ## Project docs for LLMs
 
 - [mnema llms.txt](https://mnema.work/llms.txt)
+- [monitor-sefaz llms.txt](https://felipesauer.github.io/monitor-sefaz/llms.txt)
