@@ -56,6 +56,18 @@ async function findLlms(site) {
   }
 }
 
+/**
+ * Where to look for a project's llms.txt: its own link and, for each GitHub
+ * repository the section links, the GitHub Pages site that repository serves.
+ */
+export function siteCandidates(project) {
+  const pages = [project.url, ...project.links.map((l) => l.href)].flatMap((href) => {
+    const repo = href.match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/?$/);
+    return repo ? [`https://${repo[1].toLowerCase()}.github.io/${repo[2]}/`] : [];
+  });
+  return [...new Set([project.url, ...pages])];
+}
+
 export function renderLlms({ title, description, projects }) {
   const lines = [`# ${title}`, ''];
   if (description) lines.push(`> ${description}`, '');
@@ -76,7 +88,14 @@ export function renderLlms({ title, description, projects }) {
 
 const index = parseIndex(await readFile('index.html', 'utf8'));
 if (!process.env.OFFLINE) {
-  await Promise.all(index.projects.map(async (p) => (p.llms = await findLlms(p.url))));
+  await Promise.all(
+    index.projects.map(async (p) => {
+      for (const site of siteCandidates(p)) {
+        p.llms = await findLlms(site);
+        if (p.llms) break;
+      }
+    }),
+  );
 }
 await writeFile(OUT, renderLlms(index));
 console.log(`${OUT}: ${index.projects.length} projects, ${index.projects.filter((p) => p.llms).length} with llms.txt (site ${SITE})`);
