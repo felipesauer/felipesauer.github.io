@@ -19,3 +19,10 @@ same page at mnema.work, and any other path under `/mnema/` lands on the same pa
 
 Search engines read `robots.txt` only at the root of a host, so a project site cannot point at its own sitemap from
 its own path. The `robots.txt` here lists the sitemap of every project site above; a new project site adds its line.
+
+## llms.txt
+
+`llms.txt` follows the [llmstxt.org](https://llmstxt.org/) format and tells AI assistants and crawlers what each project
+is and where its site and source live. It is generated from `index.html` by `.github/scripts/llms.mjs`, through the
+`llms.yml` workflow on every change to `index.html` and once a day. The daily run links a project's own `llms.txt` as
+soon as its site starts serving one. Edit `index.html`, never `llms.txt`.
