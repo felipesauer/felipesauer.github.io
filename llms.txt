@@ -16,3 +16,6 @@ Each project publishes its own site from its own repository. All repositories: h
 
 - [mnema llms.txt](https://mnema.work/llms.txt)
 - [monitor-sefaz llms.txt](https://felipesauer.github.io/monitor-sefaz/llms.txt)
+- [safeaccess-identum llms.txt](https://felipesauer.github.io/safeaccess-identum/llms.txt)
+- [safeaccess-inline llms.txt](https://felipesauer.github.io/safeaccess-inline/llms.txt)
+- [notagrafo llms.txt](https://felipesauer.github.io/notagrafo/llms.txt)
