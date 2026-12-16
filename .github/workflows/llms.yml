@@ -1,0 +1,52 @@
+name: llms.txt
+
+# Rebuilds /llms.txt from index.html. It also runs daily, so a project whose
+# site starts serving its own llms.txt gets linked without a change here.
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - .github/scripts/llms.mjs
+      - .github/workflows/llms.yml
+  schedule:
+    - cron: '41 6 * * *'
+  workflow_dispatch:
+  # On a pull request it only renders, as a check, and commits nothing.
+  pull_request:
+    paths:
+      - index.html
+      - .github/scripts/llms.mjs
+      - .github/workflows/llms.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: llms-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: true
+
+jobs:
+  llms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Render llms.txt
+        run: node .github/scripts/llms.mjs
+      - name: Show llms.txt
+        run: cat llms.txt
+      - name: Commit if changed
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$(git status --porcelain -- llms.txt)" ]; then
+            echo "llms.txt unchanged."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898333+github-actions[bot]@users.noreply.github.com'
+          git add llms.txt
+          git commit -m 'chore: update llms.txt'
+          git push

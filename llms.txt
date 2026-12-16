@@ -1,0 +1,13 @@
+# Felipe Sauer
+
+> Open source projects by Felipe Sauer: mnema, monitor-sefaz, safeaccess-identum, safeaccess-inline and notagrafo.
+
+Each project publishes its own site from its own repository. All repositories: https://github.com/felipesauer
+
+## Projects
+
+- [mnema](https://mnema.work/): Signed, append-only decision records for AI coding agents: an MCP server and CLI that hand your team's decisions to the agents' sessions and let anyone verify the record offline. Source: https://github.com/mnema-work/mnema.
+- [monitor-sefaz](https://felipesauer.github.io/monitor-sefaz/): Is SEFAZ down? An open-source availability monitor for the NF-e, NFC-e, CT-e, MDF-e and DC-e web services in Brazil's 27 states: live status, uptime history and alerts, with no digital certificate. Source: https://github.com/felipesauer/monitor-sefaz.
+- [safeaccess-identum](https://github.com/felipesauer/safeaccess-identum): Validates Brazilian documents (CPF, CNPJ, CNH, CEP, CNS, PIS, state registration for all 27 states, RENAVAM, Mercosul plate, voter title) in PHP 8.2+ and TypeScript, with one API and no production dependencies. TypeScript: https://github.com/felipesauer/safeaccess-identum/tree/main/packages/js. PHP: https://github.com/felipesauer/safeaccess-identum/tree/main/packages/php.
+- [safeaccess-inline](https://github.com/felipesauer/safeaccess-inline): Safe nested data access with dot notation in PHP and TypeScript: JSON, YAML, XML, INI, ENV and NDJSON, with built-in security checks, immutable writes and the same behaviour in both languages. TypeScript: https://github.com/felipesauer/safeaccess-inline/tree/main/packages/js. PHP: https://github.com/felipesauer/safeaccess-inline/tree/main/packages/php.
+- [notagrafo](https://www.npmjs.com/org/notagrafo): Processes and analyses Brazilian NF-e v4.00 invoices as a graph in Neo4j: XSD validation, queues, a REST API and a dashboard, with npm packages and Docker images. Source: https://github.com/felipesauer/notagrafo.
